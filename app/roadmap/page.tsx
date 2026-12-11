@@ -6,6 +6,7 @@ import { CheckCircle2, ExternalLink, RefreshCw, Route } from "lucide-react";
 import { Nav } from "@/components/nav";
 import { Modal } from "@/components/modal"; import { createClient } from "@/lib/supabase/client";
 import { careers } from "@/lib/careers";
+import { IntroVideo } from "@/components/intro-video";
 
 type Resource = { id: string; title: string; resource_type: string | null; description: string | null; url: string | null; sort_order: number };
 
@@ -90,6 +91,7 @@ function ActiveRoadmap({ career, pathwayNote, notice, resources, completed, prog
   else resourceArea = <div className="mt-8 grid gap-5 md:grid-cols-2">{cards}</div>;
   return (<div>
     <p className="page-lede">You are following the <b>{career}</b> pathway.{pathwayNote}</p>
+    <IntroVideo key={career} career={career} />
     {notice && <p className="mt-5 rounded-2xl bg-amber-50 p-4 text-sm font-semibold text-amber-800">{notice}</p>}
     <div className="mt-6 rounded-2xl bg-violet-50 p-5">
       <div className="flex justify-between gap-4"><b className="text-violet-950">Your progress</b><span className="text-sm font-bold text-violet-700">{completed.length} of {resources.length} complete</span></div>
