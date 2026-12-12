@@ -1,4 +1,5 @@
--- Run this after schema.sql in the Supabase SQL editor.
+-- Run after schema.sql and the migrations in the Supabase SQL editor.
+-- Keep each track's sort_order stable. app/roadmap/learning.ts uses it to order stages.
 -- Curated, publicly accessible resources from the workbook. The in-app importer
 -- can be used later to bring in additional rows from Google Sheets.
 insert into public.roadmap_resources (career_track, title, resource_type, description, url, sort_order) values

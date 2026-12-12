@@ -40,7 +40,19 @@ export default function Page() {
     if (resourceResult.error || progressResult.error) { setNextStep({ status: "ready", career, recommended: result?.recommended_career }); return; }
     const completedIds = new Set((progressResult.data ?? []).map((item) => item.resource_id)); const resources = resourceResult.data ?? [];
     setNextStep({ status: "ready", career, recommended: result?.recommended_career, total: resources.length, completed: resources.filter((item) => completedIds.has(item.id)).length });
-  } void load(); }, []);
+  }
+    const refresh = () => { void load(); };
+    const storage = (event: StorageEvent) => { if (event.key === "learning-progress") refresh(); };
+    refresh();
+    window.addEventListener("focus", refresh);
+    window.addEventListener("learning-progress", refresh);
+    window.addEventListener("storage", storage);
+    return () => {
+      window.removeEventListener("focus", refresh);
+      window.removeEventListener("learning-progress", refresh);
+      window.removeEventListener("storage", storage);
+    };
+  }, []);
   const displayName = name || "there";
   const heading = `Ready for your next step, ${displayName}?`;
 

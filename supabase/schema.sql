@@ -1,3 +1,5 @@
+-- After this base schema, run the files in migrations/ in filename order.
+-- 20261212_roadmap.sql installs watch history, quiz grading and progress write permissions.
 create extension if not exists "pgcrypto";
 
 -- `profiles` already exists in some Supabase starter projects.

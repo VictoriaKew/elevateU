@@ -26,6 +26,16 @@ npm install
 npm run dev
 ```
 
+## Learning roadmap
+
+For a new Supabase project, run `supabase/schema.sql`, the SQL migrations in filename order, then `supabase/seed.sql`. For an existing project with the November migrations, run only `supabase/migrations/20261212_roadmap.sql` before deploying the updated app. Existing completions are retained.
+
+Each resource belongs to one career track. Stage and homepage totals are calculated from the signed-in user's progress rows. Switching pathways clears these rows, including watch history. The server grades quizzes and merges watched intervals in milliseconds. Playback events and embed failure detection rely on the browser.
+
+The lesson order and featured videos for channel and playlist links are in `app/roadmap/learning.ts`. Durations are estimates until the YouTube player reports a runtime. When importing new topics, add a matching question set to `roadmap_quizzes` ahead of the general fallback.
+
+Run `node --test tests/roadmap.mjs` with Node 22.18 or newer to check playback calculations and the seeded pathways.
+
 Configure your Supabase environment variables in `.env.local` before running the application.
 
 ## Project Status
